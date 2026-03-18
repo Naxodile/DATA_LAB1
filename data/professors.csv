@@ -1,0 +1,4 @@
+email_id,first_name,last_name,courses
+professor.smith@mycsu.edu,Michael,Smith,"DATA201,DATA200"
+professor.jones@mycsu.edu,Sarah,Jones,"DATA200,DATA202"
+test.professor@mycsu.edu,test,professor,

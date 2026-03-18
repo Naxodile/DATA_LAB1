@@ -4,22 +4,13 @@ import os
 class csvManager:
     
     def __init__(self, filename, data_dir = "./data"):
-        """Initialize CSV manager with data directory."""
         self.data_dir = data_dir
-        self.data_dir.mkdir(exist_ok=True)
-        self.filepath = self.data_dir / f"{filename}.csv"
-        if not self.filepath.exists():
-            self.filepath.touch()
+        os.makedirs(self.data_dir, exist_ok=True)
+        self.filepath = os.path.join(self.data_dir, f"{filename}.csv")
+        if not os.path.exists(self.filepath):
+            open(self.filepath, 'a').close()
 
     def read_csv(self):
-        """
-        Read CSV file and return list of dictionaries.
-        Args:
-            filename: Name of CSV file without extension
-        Returns:
-            List of dictionaries representing rows
-        """
-        
         try:
             records = []
             with open(self.filepath, 'r', newline='', encoding='utf-8') as file:
@@ -32,15 +23,6 @@ class csvManager:
             return []
     
     def write_csv(self, records, fieldnames):
-        """
-        Write records to CSV file.
-        Args:
-            records: List of dictionaries to write
-            fieldnames: Column names for the CSV
-        Returns:
-            True if successful, False otherwise
-        """
-        
         try:
             with open(self.filepath, 'w', newline='', encoding='utf-8') as file:
                 writer = csv.DictWriter(file, fieldnames=fieldnames)

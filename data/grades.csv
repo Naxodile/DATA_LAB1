@@ -1,0 +1,7 @@
+email_id,course_id,grades,marks
+john.student@mycsu.edu,DATA201,A,95
+john.student@mycsu.edu,DATA200,B,87
+jane.student@mycsu.edu,DATA201,A,98
+jane.student@mycsu.edu,DATA202,A,94
+bob.student@mycsu.edu,DATA200,B,85
+bob.student@mycsu.edu,DATA202,C,76
